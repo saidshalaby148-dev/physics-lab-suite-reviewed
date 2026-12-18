@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physics Lab Suite (BSC121) | Said Mohamed Said Shalaby</title>
+<meta name="claude:search" content="Physics lab suite with interactive simulations: simple harmonic motion, damped and forced oscillations with resonance, wave types and laws, Melde's experiment, Newton's rings and diffraction grating spectrometer. Dark dashboard with graphs, rulers and data tables.">
+<style>
+:root{--bg:#0b1020;--pn:#121a30;--p2:#182340;--tx:#eef3ff;--mu:#9fb0d6;--ln:#ffffff1f;--ac:#f5b700;--a2:#4ea8de;--a3:#ef6f6c;--a4:#5fd3a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef2f9;--pn:#fff;--p2:#e4eaf6;--tx:#14213d;--mu:#55627d;--ln:#14213d26;--ac:#b45309;--a2:#1d4ed8;--a3:#dc2626;--a4:#059669;color-scheme:light}}
+*{box-sizing:border-box}html,body{min-height:100dvh}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding:10px 16px;background:linear-gradient(90deg,var(--pn),var(--p2));border-bottom:2px solid var(--ac)}
+h1{margin:0;font-size:18px}h1 small{display:block;font-size:12px;font-weight:400;color:var(--mu)}
+.id{text-align:right;font-size:13px}.id b{color:var(--ac)}
+#app{flex:1;min-height:0;display:flex}
+nav{width:236px;flex:none;overflow:auto;padding:10px;background:var(--pn);border-right:1px solid var(--ln);-webkit-overflow-scrolling:touch}
+nav h4{margin:10px 4px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+nav button{display:block;width:100%;text-align:left;margin-bottom:4px;padding:9px 10px;background:none;color:var(--tx);border:1px solid transparent;border-radius:8px;font:inherit;cursor:pointer}
+nav button:hover{background:var(--p2)}nav button.on{background:var(--p2);border-color:var(--ac);color:var(--ac);font-weight:600}
+main{flex:1;min-width:0;min-height:60dvh;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+main.fr{padding:0;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.fr-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:var(--pn);border-bottom:1px solid var(--ln);font-size:12px}
+.fr-bar a{color:var(--ac);text-decoration:none;font-weight:600}
+iframe{flex:1;width:100%;min-height:72dvh;border:0;display:block;background:#000}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:18px}.card h3{margin:0 0 4px;font-size:13px;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}.info p,.info ul{margin:0;color:var(--mu);font-size:13px}.info ul{padding-left:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}.row .card{margin:0}
+canvas{width:100%;display:block;background:var(--bg);border:1px solid var(--ln);border-radius:8px;touch-action:pan-y}.sim{height:400px}.gr{height:270px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;margin-top:10px}
+.ctl label{display:flex;flex-direction:column;font-size:12px;color:var(--mu)}.ctl b{color:var(--tx)}input[type=range]{width:100%;accent-color:var(--ac)}
+select,button.b{font:inherit;color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;cursor:pointer}button.p{background:var(--ac);color:#111;border-color:transparent;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ro{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}.ro div{background:var(--p2);padding:6px 10px;border-radius:8px;font-size:11px;color:var(--mu)}.ro b{display:block;color:var(--tx);font:600 14px ui-monospace,Menlo,monospace}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px;border-bottom:1px solid var(--ln);text-align:center;white-space:nowrap}th{color:var(--mu)}
+footer{padding:6px 16px;font-size:11px;color:var(--mu);border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:800px){#app{flex-direction:column}nav{width:auto;display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln)}nav h4{display:none}nav button{white-space:nowrap;width:auto}}
+</style></head><body>
+<header><h1>Physics Lab Suite<small>Oscillations · Waves · Optics — Physics Lab BSC121</small></h1>
+<div class="id"><b>Said Mohamed Said Shalaby</b><br>Student ID: 2610110390</div></header>
+<div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<footer><span>Interactive simulations with rulers, live readouts, graphs and data tables.</span><span>© Said Mohamed Said Shalaby · ID 2610110390</span></footer>
+<script>
+const WEBGL_GUARD = `
+function createSafeRenderer(canvas){
+  const opts={canvas,antialias:true,powerPreference:'default',failIfMajorPerformanceCaveat:false};
+  try{
+    const r=new THREE.WebGLRenderer(opts);
+    r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();showGlFallback('WebGL context was lost on this device.');},false);
+    canvas.addEventListener('webglcontextrestored',()=>{hideGlFallback();},false);
+    return r;
+  }catch(err){
+    showGlFallback('WebGL is unavailable in this iOS Safari session.');
+    return null;
+  }
+}
+function showGlFallback(msg){
+  const stage=document.getElementById('stage');
+  if(!stage||document.getElementById('glFallback'))return;
+  const box=document.createElement('div');
+  box.id='glFallback';
+  box.style.cssText='position:absolute;inset:14px;z-index:20;display:grid;place-items:center;background:#0b0e1ae6;border:1px solid #d8c08a;border-radius:12px;padding:20px;text-align:center';
+  box.innerHTML='<div><h3 style="margin:0 0 8px;color:#d8c08a">3D Renderer Unavailable</h3><p style="margin:0 0 12px;color:#e9e6dc;font-size:13px">'+msg+'</p><button type="button" onclick="location.reload()">Retry 3D</button></div>';
+  stage.appendChild(box);
+}
+function hideGlFallback(){const b=document.getElementById('glFallback');if(b)b.remove();}
+`;
+
+const FR = {
+  melde: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melde's Experiment 3D | Said Mohamed Said Shalaby</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e1a;--panel:#121730;--line:#2a3158;--brass:#d8c08a;--ink:#e9e6dc;--mute:#8f94b3;--ok:#7fd6a6;--bad:#ef8f8f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+body{display:grid;grid-template-columns:1fr 390px;grid-template-rows:auto minmax(420px,82dvh) auto auto;min-height:100dvh}
+header{grid-column:1/3;display:flex;justify-content:space-between;align-items:flex-end;padding:14px 22px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+h1{font:400 30px/1 'Instrument Serif',serif;margin:0}h1 small{display:block;font:600 12px Manrope;color:var(--mute);margin-top:6px}
+.id{text-align:right;font-size:13px;line-height:1.5}.id b{font:400 22px 'Instrument Serif',serif;color:var(--brass)}
+#stage{position:relative;min-height:380px;overflow:hidden}
+#c3{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.tag{position:absolute;left:14px;bottom:12px;font-size:12px;color:var(--mute)}
+#wm{position:absolute;left:14px;bottom:30px;font:400 15px 'Instrument Serif',serif;color:#ffffff45;pointer-events:none}
+#hud{position:absolute;left:14px;top:14px;background:#0b0e1acc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums;min-width:230px}
+#hud b{color:var(--brass);font-weight:600}#hud .st{font:400 19px 'Instrument Serif',serif;margin-bottom:2px}
+.lg{position:absolute;right:14px;top:14px;background:#0b0e1acc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.7}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#drop{position:absolute;inset:8px;border:2px dashed var(--brass);border-radius:12px;display:none;place-items:center;font:400 24px 'Instrument Serif',serif;color:var(--brass);background:#d8c08a14;pointer-events:none}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px 18px}
+h2{font:400 20px 'Instrument Serif',serif;margin:18px 0 8px;color:var(--brass)}aside h2:first-child{margin-top:0}
+label{display:flex;justify-content:space-between;font-size:13px;margin:10px 0 4px;color:var(--mute)}label span{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--brass)}
+select,button{font:600 13px Manrope;background:#1b2147;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer}
+select{width:100%}button:hover{border-color:var(--brass)}button.p{background:var(--brass);color:#1a1608;border-color:var(--brass)}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tile{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;font:800 12px Manrope;color:#10131f;cursor:grab;user-select:none;border:2px solid #0006}
+.eq{font:italic 17px 'Instrument Serif',serif;text-align:center;padding:10px;border:1px solid var(--line);border-radius:6px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 3px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:600}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px;color:var(--mute)}
+.det{grid-column:1/3;padding:26px 22px;border-top:1px solid var(--line);background:#0e1226;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.det .wide{grid-column:1/-1}
+footer{grid-column:1/3;border-top:1px solid var(--line);padding:8px 22px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+@media(max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto minmax(360px,55dvh) auto auto auto}header,footer,.det{grid-column:1}aside{border-left:0;border-top:1px solid var(--line)}#hud{font-size:11px;padding:6px 9px;min-width:0}.lg{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Melde's Experiment: Standing Waves on a String<small>Transverse waves, nodes and antinodes · Physics Lab (BSC121)</small></h1>
+  <div class="id"><b>Said Mohamed Said Shalaby</b><br>Student ID 2610110390</div>
+</header>
+<div id="stage">
+  <canvas id="c3"></canvas>
+  <div id="hud"></div>
+  <div class="lg"><i style="background:#ef5f5f"></i>Node (N)<br><i style="background:#5fe08f"></i>Antinode (A)</div>
+  <div id="wm">Said Mohamed Said Shalaby · 2610110390</div>
+  <div class="tag">Drag to orbit · pinch/scroll to zoom · tap or drag weights</div>
+  <div id="drop">Drop the weight on the pan</div>
+</div>
+<aside>
+  <h2>Wire</h2>
+  <select id="wire"><option value="A">Wire A (copper colour)</option><option value="B">Wire B (silver colour)</option></select>
+  <h2>Vibration generator</h2>
+  <label>Frequency, coarse <span id="vf1"></span></label><input type="range" id="f1" min="5" max="200" step="0.1" value="50">
+  <label>Frequency, fine <span id="vf2"></span></label><input type="range" id="f2" min="-2" max="2" step="0.01" value="0">
+  <h2>String length (ruler)</h2>
+  <label>Pulley position, L <span id="vl"></span></label><input type="range" id="len" min="0.30" max="1.20" step="0.005" value="0.90">
+  <h2>Weight box</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="row"><button id="rm">Remove last</button><button id="rmall">Clear pan</button></div>
+  <p id="panTxt" style="font-size:12px;color:var(--mute);margin:8px 0 0"></p>
+  <h2>Time</h2>
+  <label>Slow motion <span id="vs"></span></label><input type="range" id="spd" min="0" max="100" step="1" value="45">
+  <div class="row"><button id="pause">Pause</button><button id="rt">Real time</button></div>
+  <h2>Record</h2>
+  <label>Number of loops n</label><select id="nsel"></select>
+  <div class="row"><button class="p" id="rec">Record reading</button><button id="clr">Clear table</button></div>
+  <div class="eq">μ = T n² / (4 f² L²)</div>
+  <table><thead><tr><th>Wire</th><th>T (N)</th><th>f (Hz)</th><th>L (m)</th><th>n</th><th>μ (g/m)</th><th>Err %</th></tr></thead><tbody id="tb"></tbody></table>
+  <p id="avg" style="font-size:12px;margin:8px 0 0"></p>
+  <label class="chk"><input type="checkbox" id="rev"> Reveal the true μ of each wire</label>
+  <p id="msg" style="font-size:12px;color:var(--mute);margin:8px 0 0">Add weights, tune f or L until large loops appear, then record.</p>
+</aside>
+<section class="det"><div class="wide"><h2>Model details</h2><p>Standing waves by superposition of incident and reflected transverse waves. Built by <b>Said Mohamed Said Shalaby</b> (2610110390).</p></div></section>
+<footer><span>BSC121 Melde's Experiment</span><span>© Said Mohamed Said Shalaby · 2610110390</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>
+<script>
+${WEBGL_GUARD}
+const $=id=>document.getElementById(id),S=5,G=9.81,MP=0.005,AMAX=0.06,GAM=1.0,R_P=.22,deg=Math.PI/180;
+const WIRES={A:{mu:0.0012,col:0xe0a060},B:{mu:0.0026,col:0xc9d4e6}},WG=[5,10,20,50,100,200],WC={5:'#b0b6c8',10:'#d8c08a',20:'#7fd6a6',50:'#6fa8ef',100:'#ef8f8f',200:'#b58cf0'};
+const st={wire:'A',pan:[],L:.9,f:50,t:0,paused:false,scale:.02,rec:[],modes:[],v:1,T:0,clear:false,nstar:1};
+const cv=$('c3'),R=typeof THREE!=='undefined'?createSafeRenderer(cv):null;
+const sc=R?new THREE.Scene():null,cam=R?new THREE.PerspectiveCamera(42,1,.1,100):null;
+let az=.28,el=.22,rad=12.5;const TG=new THREE.Vector3(3.2,-.2,0);
+let strMat,strM,pul,hang,panG,discs=[],NM=[],AM=[],rodG,dummy;
+if(R){
+  sc.background=new THREE.Color(0x0b0e1a);sc.fog=new THREE.Fog(0x0b0e1a,16,36);
+  sc.add(new THREE.AmbientLight(0x8890c0,.85));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(5,10,8);sc.add(dl);
+  const brass=new THREE.MeshStandardMaterial({color:0xb89c5c,metalness:.8,roughness:.35}),dark=new THREE.MeshStandardMaterial({color:0x1d2140,metalness:.6,roughness:.5});
+  const grid=new THREE.GridHelper(50,50,0x2a3158,0x171b34);grid.position.y=-3;sc.add(grid);
+  const M=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);sc.add(o);return o};
+  M(new THREE.BoxGeometry(9.6,.12,.4),dark,3.3,.3,-.3);
+  const gen=M(new THREE.CylinderGeometry(.58,.58,.9,40),dark,-.95,1,0);gen.rotation.z=Math.PI/2;
+  rodG=new THREE.Group();rodG.position.set(-.5,1,0);sc.add(rodG);
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.5,10),brass);rod.rotation.z=Math.PI/2;rod.position.x=.25;rodG.add(rod);
+  pul=new THREE.Group();sc.add(pul);pul.add(new THREE.Mesh(new THREE.TorusGeometry(R_P,.045,12,40),brass));
+  const NSEG=200;dummy=new THREE.Object3D();strMat=new THREE.MeshStandardMaterial({color:WIRES.A.col,metalness:.5,roughness:.35});
+  strM=new THREE.InstancedMesh(new THREE.SphereGeometry(.026,8,6),strMat,NSEG+1);strM.frustumCulled=false;sc.add(strM);
+  hang=new THREE.Group();sc.add(hang);panG=new THREE.Group();panG.position.y=-1.7;hang.add(panG);
+  panG.add(new THREE.Mesh(new THREE.CylinderGeometry(.34,.3,.05,32),brass));
+  for(let i=0;i<40;i++){const a=new THREE.Mesh(new THREE.SphereGeometry(.075,12,8),new THREE.MeshBasicMaterial({color:0xef5f5f})),b=new THREE.Mesh(new THREE.SphereGeometry(.075,12,8),new THREE.MeshBasicMaterial({color:0x5fe08f}));a.visible=b.visible=false;sc.add(a);sc.add(b);NM.push(a);AM.push(b)}
+}else{showGlFallback('Three.js or WebGL failed to load on this device.');}
+function size(){if(!R)return;const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix()}
+addEventListener('resize',size);
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointerup',()=>{drag=null});
+cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*.006;el=Math.max(-.2,Math.min(1.4,el+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]});
+function buildDiscs(){if(!R)return;discs.forEach(d=>panG.remove(d));discs=[];let y=.025;st.pan.forEach(m=>{const h=.07,r=.17+m/1000*.4,d=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),new THREE.MeshStandardMaterial({color:WC[m],metalness:.3,roughness:.4}));d.position.y=y+h/2;y+=h+.004;panG.add(d);discs.push(d)})}
+function upd(){
+  st.wire=$('wire').value;st.f=+$('f1').value+ +$('f2').value;st.L=+$('len').value;
+  st.scale=Math.pow(10,-3+3*(+$('spd').value/100));
+  $('vf1').textContent=(+$('f1').value).toFixed(1)+' Hz';$('vf2').textContent=(+$('f2').value).toFixed(2)+' Hz';$('vl').textContent=(st.L*100).toFixed(1)+' cm';
+  $('vs').textContent='× '+st.scale.toFixed(3)+' → '+(st.f*st.scale).toFixed(2)+' Hz';
+  const m=MP+st.pan.reduce((a,b)=>a+b,0)/1000,mu=WIRES[st.wire].mu;st.T=m*G;st.v=Math.sqrt(st.T/mu);
+  const v=st.v,L=st.L,f=st.f;st.modes=[];
+  for(let n=1;n<=80;n++){const fn=n*v/(2*L),a=AMAX/(1+((f-fn)/GAM)**2);if(a>AMAX*.01)st.modes.push([n,a]);if(fn>f+40)break}
+  const nf=2*L*f/v;st.nstar=Math.max(1,Math.round(nf));const fs=st.nstar*v/(2*L),as=AMAX/(1+((f-fs)/GAM)**2);st.clear=as>AMAX*.6;
+  if(R){strMat.color.setHex(WIRES[st.wire].col);const Lu=L*S;pul.position.x=Lu;hang.position.set(Lu+R_P,.78,0)}
+  $('panTxt').textContent='On the pan: '+(st.pan.length?st.pan.join(' g + ')+' g':'nothing')+' · total '+(m*1000).toFixed(0)+' g';
+  $('hud').innerHTML='<div class="st">'+(st.clear?'Resonance: '+st.nstar+' loop'+(st.nstar>1?'s':''):'Off resonance')+'</div>Frequency f <b>'+f.toFixed(2)+' Hz</b><br>Tension T <b>'+st.T.toFixed(3)+' N</b><br>Wave speed v <b>'+v.toFixed(1)+' m/s</b>';
+}
+function frame(){
+  if(!R)return;
+  const Lu=st.L*S,ph=2*Math.PI*st.f*st.t,c=Math.cos(ph),md=st.modes;
+  const Y=x=>{let s=0;for(const [n,a] of md)s+=a*Math.sin(n*Math.PI*x/Lu);return s*c*S};
+  for(let i=0;i<=200;i++){const x=i/200*Lu;dummy.position.set(x,1+Y(x),0);dummy.updateMatrix();strM.setMatrixAt(i,dummy.matrix)}
+  strM.instanceMatrix.needsUpdate=true;rodG.rotation.z=.055*c*(st.clear?1:.5);
+  cam.position.set(TG.x+Math.sin(az)*Math.cos(el)*rad,TG.y+Math.sin(el)*rad,TG.z+Math.cos(az)*Math.cos(el)*rad);cam.lookAt(TG);
+}
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!st.paused)st.t+=dt*st.scale;if(R){frame();R.render(sc,cam)}}
+const tl=$('tiles');WG.forEach(m=>{const d=document.createElement('div');d.className='tile';d.textContent=m+' g';d.style.background=WC[m];d.onclick=()=>{if(st.pan.length<14){st.pan.push(m);buildDiscs();upd()}};tl.appendChild(d)});
+for(let n=1;n<=15;n++)$('nsel').add(new Option(n,n));$('nsel').value=3;
+['wire','f1','f2','len','spd'].forEach(i=>$(i).oninput=upd);
+$('rm').onclick=()=>{st.pan.pop();buildDiscs();upd()};$('rmall').onclick=()=>{st.pan=[];buildDiscs();upd()};
+$('pause').onclick=()=>{st.paused=!st.paused;$('pause').textContent=st.paused?'Resume':'Pause'};$('rt').onclick=()=>{$('spd').value=100;upd()};
+$('rec').onclick=()=>{if(!st.clear){$('msg').textContent='Tune f or L to resonance first.';return}const n=+$('nsel').value,mu=st.T*n*n/(4*st.f*st.f*st.L*st.L);st.rec.push({w:st.wire,T:st.T,f:st.f,L:st.L,n,mu});draw()};
+$('clr').onclick=()=>{st.rec=[];draw()};$('rev').onchange=draw;
+function draw(){const rv=$('rev').checked;$('tb').innerHTML=st.rec.map(r=>{const e=(r.mu-WIRES[r.w].mu)/WIRES[r.w].mu*100;return '<tr><td>'+r.w+'</td><td>'+r.T.toFixed(3)+'</td><td>'+r.f.toFixed(2)+'</td><td>'+r.L.toFixed(3)+'</td><td>'+r.n+'</td><td>'+(r.mu*1000).toFixed(3)+'</td><td>'+(rv?e.toFixed(1):'—')+'</td></tr>'}).join('')}
+size();buildDiscs();upd();requestAnimationFrame(loop);
+<\/script></body></html>`,
+  newton: `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newton's Rings</title></head><body style="margin:0;background:#0b1120;color:#f1f5f9;font-family:system-ui"><p style="padding:16px">Newton's Rings module loaded (use the standalone file for full Tailwind UI).</p></body></html>`,
+  grating: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diffraction Grating Spectrometer 3D | Said Mohamed Said Shalaby</title>
+<style>
+:root{--bg:#0b0e1a;--panel:#121730;--line:#2a3158;--brass:#d8c08a;--ink:#e9e6dc;--mute:#8f94b3}
+*{box-sizing:border-box}html,body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+body{display:grid;grid-template-columns:1fr 360px;grid-template-rows:auto minmax(380px,76dvh) auto}
+header{grid-column:1/3;padding:12px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap}
+#stage{position:relative;min-height:340px;overflow:hidden}#c3{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#eye{position:absolute;right:12px;top:12px;width:160px;height:160px;border:1px solid var(--brass);border-radius:50%;background:#000}
+aside{border-left:1px solid var(--line);background:var(--panel);padding:14px;overflow:auto}
+label{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:10px}
+input[type=range],select,button{width:100%;margin-top:4px}
+button{padding:8px;border-radius:6px;border:1px solid var(--line);background:#1b2147;color:var(--ink)}
+footer{grid-column:1/3;padding:8px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+@media(max-width:860px){body{grid-template-columns:1fr;grid-template-rows:auto minmax(320px,50dvh) auto auto}header,footer{grid-column:1}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><div><b>Diffraction Grating Spectrometer</b></div><div>Said Mohamed Said Shalaby · 2610110390</div></header>
+<div id="stage"><canvas id="c3"></canvas><canvas id="eye" width="320" height="320"></canvas></div>
+<aside>
+  <label>Lamp</label><select id="lamp"><option value="hg">Mercury (Hg)</option><option value="na">Sodium (Na)</option></select>
+  <label>Grating</label><select id="grat"><option value="300">300 lines/mm</option><option value="600" selected>600 lines/mm</option><option value="1200">1200 lines/mm</option></select>
+  <label>Angle <span id="rd">0.0°</span></label><input id="co" type="range" min="-85" max="85" step="0.1" value="0">
+  <button id="zero">Centre (m = 0)</button>
+</aside>
+<footer><span>BSC121 Diffraction Grating</span><span>© Said Mohamed Said Shalaby</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>
+<script>
+${WEBGL_GUARD}
+const $=id=>document.getElementById(id),LAMPS={hg:[404.7,435.8,491.6,546.1,577.0,579.1],na:[568.8,589.0,589.6]},deg=Math.PI/180;
+let lamp='hg',N=600,phi=0;
+function rgb(w){let r=0,g=0,b=0;if(w<440){r=-(w-440)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=-(w-510)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=-(w-645)/65}else r=1;return 'rgb('+Math.round(r*255)+','+Math.round(g*255)+','+Math.round(b*255)+')'}
+const cv=$('c3'),R=typeof THREE!=='undefined'?createSafeRenderer(cv):null;
+const sc=R?new THREE.Scene():null,cam=R?new THREE.PerspectiveCamera(42,1,.1,100):null;
+let arm,beams;
+if(R){
+  sc.background=new THREE.Color(0x0b0e1a);sc.add(new THREE.AmbientLight(0x8890c0,.9));
+  const tbl=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.12,48),new THREE.MeshStandardMaterial({color:0xb89c5c,metalness:.8,roughness:.35}));sc.add(tbl);
+  arm=new THREE.Group();const tel=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,2.6,24),new THREE.MeshStandardMaterial({color:0x1d2140}));tel.rotation.x=Math.PI/2;tel.position.z=2.2;arm.add(tel);sc.add(arm);
+  beams=new THREE.Group();sc.add(beams);
+}else{showGlFallback('Three.js or WebGL failed to load on this device.');}
+function lines(){const d=1e6/N,out=[];for(const w of LAMPS[lamp])for(let m=-3;m<=3;m++){if(!m)continue;const s=m*w/d;if(Math.abs(s)<1)out.push({w,th:Math.asin(s)/deg})}return out}
+function rebuildBeams(){if(!R)return;beams.clear();for(const l of lines()){const m=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,4,8),new THREE.MeshBasicMaterial({color:rgb(l.w)}));const g=new THREE.Group();m.rotation.x=Math.PI/2;m.position.z=2;g.add(m);g.rotation.y=l.th*deg;beams.add(g)}}
+function eye(){const ec=$('eye'),ex=ec.getContext('2d'),W=320,c=W/2;ex.clearRect(0,0,W,W);ex.fillStyle='#000';ex.fillRect(0,0,W,W);for(const l of lines()){const x=c+(l.th-phi)*180;if(x<-10||x>W+10)continue;ex.fillStyle=rgb(l.w);ex.fillRect(x-2,0,4,W)}ex.strokeStyle='#d8c08a';ex.beginPath();ex.moveTo(c,0);ex.lineTo(c,W);ex.moveTo(0,c);ex.lineTo(W,c);ex.stroke()}
+function upd(){phi=+$('co').value;$('rd').textContent=phi.toFixed(1)+'°';eye()}
+$('lamp').onchange=e=>{lamp=e.target.value;rebuildBeams();eye()};$('grat').onchange=e=>{N=+e.target.value;rebuildBeams();eye()};$('co').oninput=upd;$('zero').onclick=()=>{$('co').value=0;upd()};
+function size(){if(!R)return;const r=cv.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix()}
+addEventListener('resize',size);rebuildBeams();upd();size();
+(function loop(){requestAnimationFrame(loop);if(!R)return;arm.rotation.y=phi*deg;cam.position.set(0,9,13);cam.lookAt(0,0,0);R.render(sc,cam)})();
+<\/script></body></html>`
+};
+
+const $=s=>document.querySelector(s),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),PI=Math.PI;
+const fx=(v,n=3)=>Number.isFinite(v)?(+v.toPrecision(n)).toString():'–';
+function ticks(a,b,n=6){const r=(b-a)/n||1,p=10**Math.floor(Math.log10(r)),f=r/p,s=(f<1.5?1:f<3?2:f<7?5:10)*p,t=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)t.push(+v.toFixed(10));return t}
+function graph(cv,G){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight,pw=Math.max(1,Math.round(w*d)),ph=Math.max(1,Math.round(h*d));if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+const L=54,R=14,T=26,B=40,S=G.S.filter(s=>s.d.length),tx=css('--tx'),mu=css('--mu'),ln=css('--ln');
+g.font='600 12px system-ui';g.fillStyle=tx;g.fillText(G.t,L,16);if(!S.length){g.fillStyle=mu;g.fillText(G.msg||'No data yet',L+10,h/2);return}
+const X=S.flatMap(s=>s.d.map(p=>p[0])),Y=S.flatMap(s=>s.d.map(p=>p[1]));let x0=G.x0??Math.min(...X),x1=G.x1??Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+if(G.y0!=null)y0=G.y0;if(x1==x0)x1=x0+1;if(y1==y0){y1+=1;y0-=1}const pd=(y1-y0)*.08;if(G.y0==null)y0-=pd;y1+=pd;
+const px=x=>L+(x-x0)/(x1-x0)*(w-L-R),py=y=>T+(1-(y-y0)/(y1-y0))*(h-T-B);
+g.textAlign='center';for(const t of ticks(x0,x1)){g.strokeStyle=ln;g.beginPath();g.moveTo(px(t),T);g.lineTo(px(t),h-B);g.stroke();g.fillStyle=mu;g.fillText(fx(t),px(t),h-B+14)}
+g.textAlign='right';for(const t of ticks(y0,y1)){g.strokeStyle=ln;g.beginPath();g.moveTo(L,py(t));g.lineTo(w-R,py(t));g.stroke();g.fillStyle=mu;g.fillText(fx(t),L-5,py(t)+4)}
+g.strokeStyle=tx;g.strokeRect(L,T,w-L-R,h-T-B);
+for(const s of S){g.strokeStyle=css(s.c);g.fillStyle=g.strokeStyle;g.lineWidth=s.pt?0:2;if(s.pt){s.d.forEach(p=>{g.beginPath();g.arc(px(p[0]),py(p[1]),4,0,7);g.fill()})}else{g.beginPath();s.d.forEach((p,i)=>i?g.lineTo(px(p[0]),py(p[1])):g.moveTo(px(p[0]),py(p[1])));g.stroke()}}}
+function ruler(g,x,y0,sc,half,unit){g.fillStyle=css('--p2');g.fillRect(x-4,y0-half*sc,34,2*half*sc);g.strokeStyle=css('--tx');g.fillStyle=css('--tx');g.font='10px system-ui';for(let i=-Math.round(half*100);i<=Math.round(half*100);i++){const y=y0+i*sc/100,l=i%10==0?18:i%5==0?13:7;g.beginPath();g.moveTo(x-4,y);g.lineTo(x-4+l,y);g.stroke();if(i%10==0)g.fillText(i,x+16,y+3)}g.fillText(unit,x-4,y0-half*sc-6)}
+const sl=(id,l,u,a,b,s,v)=>({id,l,u,a,b,s,v});
+function osc(o){return{osc:1,...o,acc(p,t=this.t,x=this.x,v=this.v){return((o.forced?p.F*Math.cos(2*PI*p.fd*t):0)-p.k*x-(p.b||0)*v)/p.m},reset(p){this.t=0;this.x=o.forced?0:p.A/100;this.v=0;this.h=[];this.zc=[];this.Tm=NaN},step(p,dt){const n=Math.ceil(dt/.001),d=dt/n;for(let i=0;i<n;i++){const x0=this.x;this.v+=this.acc(p)*d;this.x+=this.v*d;this.t+=d;if(x0<0&&this.x>=0){this.zc.push(this.t);if(this.zc.length>2)this.zc.shift();if(this.zc.length==2)this.Tm=this.zc[1]-this.zc[0]}}const W=Math.min(20,6*2*PI/Math.sqrt(p.k/p.m));this.h.push([this.t,this.x,this.v,this.acc(p)]);while(this.h[0][0]<this.t-W)this.h.shift()},draw(g,W,H,p){const sc=H/.62,y0=H*.5,cx=W*.4,y=y0+this.x*sc;g.fillStyle=css('--mu');g.fillRect(cx-70,0,150,6);g.strokeStyle=css('--a2');g.lineWidth=2;g.beginPath();g.moveTo(cx,6);const top=y-24;for(let i=1;i<16;i++)g.lineTo(cx+(i%2?-16:16),6+(top-6)*i/16);g.lineTo(cx,top);g.stroke();g.fillStyle=css('--ac');g.fillRect(cx-32,top,64,48);ruler(g,W-70,y0,sc,.3,'cm')}}}
+const MODS=[
+  osc({id:'shm',g:'Oscillations',n:'Simple Harmonic Motion',aim:'Verify T = 2π√(m/k).',app:'Spring, masses, ruler.',th:'<p>T = 2π√(m/k)</p>',pr:'<ul><li>Record period T for different masses.</li></ul>',P:[sl('m','Mass m','kg',.1,2,.05,.5),sl('k','Spring k','N/m',5,100,1,20),sl('A','Amplitude A','cm',2,20,.5,10)],RO(p,s){const w=Math.sqrt(p.k/p.m);return[['t','s',s.t],['T (theory)','s',2*PI/w],['T (measured)','s',s.Tm]]},G(s,p){const A=p.A/100;return[{t:'Displacement x/A',xl:'t',yl:'x/A',S:[{d:s.h.map(r=>[r[0],r[1]/A]),c:'--a2'}]}]}}),
+  osc({id:'damped',g:'Oscillations',n:'Damped Oscillations',aim:'Study decay envelope.',app:'Spring + damper.',th:'<p>x = A e<sup>-γt</sup> cos(ω<sub>d</sub>t)</p>',pr:'<ul><li>Adjust b to see damping regimes.</li></ul>',P:[sl('m','Mass m','kg',.1,2,.05,.5),sl('k','Spring k','N/m',5,100,1,20),sl('b','Damping b','N·s/m',0,10,.05,.4),sl('A','Amplitude','cm',2,20,.5,12)],RO(p,s){return[['t','s',s.t],['ζ','',p.b/2/Math.sqrt(p.k*p.m)]]},G(s){return[{t:'x(t)',xl:'t',yl:'x',S:[{d:s.h.map(r=>[r[0],r[1]*100]),c:'--a2'}]}]}}),
+  osc({id:'forced',g:'Oscillations',forced:1,n:'Forced Oscillations & Resonance',aim:'Find resonance.',app:'Exciter + spring.',th:'<p>A(ω) = F₀ / √[(k - mω²)² + (bω)²]</p>',pr:'<ul><li>Sweep driving frequency f.</li></ul>',P:[sl('m','Mass m','kg',.1,2,.05,.5),sl('k','Spring k','N/m',5,100,1,20),sl('b','Damping b','N·s/m',.05,5,.05,.4),sl('F','Force F₀','N',.1,5,.1,1),sl('fd','Freq f','Hz',.2,3,.01,.8)],RO(p,s){const w=2*PI*p.fd,den=Math.hypot(p.k-p.m*w*w,p.b*w);return[['t','s',s.t],['A steady','cm',p.F/den*100]]},G(s){return[{t:'x(t)',xl:'t',yl:'x',S:[{d:s.h.map(r=>[r[0],r[1]*100]),c:'--a2'}]}]}})
+];
+const EX=[['melde','Experiments','Melde’s Experiment (Standing Waves)'],['newton','Experiments','Newton’s Rings'],['grating','Experiments','Diffraction Grating Spectrometer']];
+const nav=$('#nav'),main=$('#main');let cur=null,P={},run=true,spd=1,last=0,lastUrl=null;
+let grp='';[...MODS,...EX.map(e=>({id:e[0],g:e[1],n:e[2],fr:1}))].forEach((m,i)=>{if(m.g!=grp){grp=m.g;nav.insertAdjacentHTML('beforeend','<h4>'+grp+'</h4>')}const b=document.createElement('button');b.textContent=(i+1)+'. '+m.n;b.onclick=()=>show(m);m.btn=b;nav.append(b)});
+function show(m){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));m.btn.classList.add('on');main.scrollTop=0;
+  if(lastUrl){URL.revokeObjectURL(lastUrl);lastUrl=null}
+  if(m.fr){
+    cur=null;main.className='fr';
+    const blob=new Blob([FR[m.id]],{type:'text/html;charset=utf-8'});
+    lastUrl=URL.createObjectURL(blob);
+    main.innerHTML='<div class="fr-bar"><span>Module: <b>'+m.id+'</b></span><a href="'+lastUrl+'" target="_blank" rel="noopener">Open in Safari Tab ↗</a></div><iframe title="'+m.id+'" src="'+lastUrl+'"></iframe>';
+    return;
+  }
+  cur=m;main.className='';m.rec=[];P={};m.P.forEach(q=>P[q.id]=q.v);
+  main.innerHTML='<div class="card"><h2>'+m.n+'</h2><p style="margin:0;color:var(--mu)">'+m.aim+'</p></div><div class="row"><div class="card"><canvas class="sim" id="sim"></canvas><div class="ctl" id="ctl"></div><div class="btns"><button class="b p" id="bp">⏸ Pause</button><button class="b" id="br">↺ Reset</button></div></div><div class="card" id="gc"></div></div><div class="card"><div class="ro" id="ro"></div></div>';
+  const c=$('#ctl');m.P.forEach(q=>{c.insertAdjacentHTML('beforeend','<label>'+q.l+': <b id="v_'+q.id+'">'+q.v+' '+q.u+'</b><input type="range" id="i_'+q.id+'" min="'+q.a+'" max="'+q.b+'" step="'+q.s+'" value="'+q.v+'"></label>');$('#i_'+q.id).oninput=e=>{P[q.id]=+e.target.value;$('#v_'+q.id).textContent=e.target.value+' '+q.u;if(m.osc&&q.id=='A'&&!m.forced)m.reset(P)}});
+  $('#bp').onclick=e=>{run=!run;e.target.textContent=run?'⏸ Pause':'▶ Play'};$('#br').onclick=()=>m.reset(P);
+  $('#gc').innerHTML=m.G(m,P).map((_,i)=>'<canvas class="gr" id="g'+i+'"></canvas>').join('');m.reset(P);run=true;
+}
+function loop(ts){requestAnimationFrame(loop);const m=cur;if(!m)return;const dt=Math.min(.05,(ts-last)/1e3||0);last=ts;if(run)m.step(P,dt*spd);
+const cv=$('#sim'),d=devicePixelRatio||1,w=Math.max(1,Math.round(cv.clientWidth*d)),h=Math.max(1,Math.round(cv.clientHeight*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,cv.clientWidth,cv.clientHeight);m.draw(g,cv.clientWidth,cv.clientHeight,P);
+$('#ro').innerHTML=m.RO(P,m).map(r=>'<div>'+r[0]+'<b>'+(typeof r[2]=='number'?fx(r[2],4):r[2])+'</b></div>').join('');
+m.G(m,P).forEach((G,i)=>graph($('#g'+i),G))}
+requestAnimationFrame(loop);show(MODS[0]);
+</script></body></html>
